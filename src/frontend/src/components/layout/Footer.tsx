@@ -110,8 +110,6 @@ function FooterLink({
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const hostname =
-    typeof window !== "undefined" ? window.location.hostname : "";
 
   return (
     <footer style={{ background: "#145C38" }} data-ocid="footer">
@@ -367,17 +365,7 @@ export function Footer() {
             © {year} Global Trek — globaltrek.in &nbsp;|&nbsp; All Rights
             Reserved &nbsp;|&nbsp; Made with ❤️ in Dehradun, Uttarakhand
           </p>
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
-            Built with love using{" "}
-            <a
-              href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(hostname)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              caffeine.ai
-            </a>
-          </p>
+
           <div className="flex gap-3">
             {[
               "🔒 Razorpay Secured",

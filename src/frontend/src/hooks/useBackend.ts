@@ -1,6 +1,6 @@
 import { createActor } from "@/backend";
 import type { BookingInquiry } from "@/backend";
-import { useActor } from "@caffeineai/core-infrastructure";
+import { useActor } from "@/hooks/useIcpActor";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useListTreks() {
