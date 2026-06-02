@@ -1,6 +1,8 @@
 import { HttpAgent } from "@icp-sdk/core/agent";
 import { AuthClient } from "@dfinity/auth-client";
 import { useEffect, useState } from "react";
+import { ExternalBlob } from "@/backend";
+import type { CreateActorOptions } from "@/backend";
 
 const CANISTER_ID =
   (import.meta as unknown as Record<string, Record<string, string>>).env
@@ -26,9 +28,9 @@ async function getAuthClient(): Promise<AuthClient> {
 export function useActor<T>(
   createActor: (
     canisterId: string,
-    uploadFile: (f: unknown) => Promise<Uint8Array>,
-    downloadFile: (f: Uint8Array) => Promise<unknown>,
-    options?: { agent?: HttpAgent },
+    uploadFile: (file: ExternalBlob) => Promise<Uint8Array>,
+    downloadFile: (file: Uint8Array) => Promise<ExternalBlob>,
+    options?: CreateActorOptions,
   ) => T,
 ): { actor: T | null; isFetching: boolean } {
   const [actor, setActor] = useState<T | null>(null);
@@ -48,9 +50,11 @@ export function useActor<T>(
         ) {
           await agent.fetchRootKey();
         }
-        const noopUpload = async (_f: unknown): Promise<Uint8Array> =>
+        const noopUpload = async (_file: ExternalBlob): Promise<Uint8Array> =>
           new Uint8Array();
-        const noopDownload = async (_f: Uint8Array): Promise<unknown> => null;
+        const noopDownload = async (
+          _file: Uint8Array,
+        ): Promise<ExternalBlob> => ExternalBlob.fromURL("");
         const a = createActor(CANISTER_ID, noopUpload, noopDownload, { agent });
         if (!cancelled) setActor(a);
       } catch (err) {
